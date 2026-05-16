@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: system-ui; width: 220px; text-align: center; padding: 10px; }
+    button { padding: 8px 12px; margin: 5px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 4px; width: 80%;}
+    button:hover { background: #0056b3; }
+    #stopBtn { background: #dc3545; }
+    #stopBtn:hover { background: #b02a37; }
+    .slider-container { text-align: left; margin: 10px 10%; }
+    .slider-title { font-size: 13px; font-weight: bold; margin-bottom: 5px; display: flex; justify-content: space-between; }
+    input[type=range] { width: 100%; }
+  </style>
+</head>
+<body>
+  <h3>OCR Scroll Sync</h3>
+  <p style="font-size: 12px; color: #555;">To use: Click Select, drag a region over text, and wait a moment for the scroll loop to calculate density.</p>
+  
+  <div class="slider-container">
+    <div class="slider-title"><span>Text Speed</span> <span id="textSpeedVal">0.5</span></div>
+    <input type="range" id="textSpeed" min="0.1" max="10" step="0.1" value="0.5">
+  </div>
+  
+  <div class="slider-container">
+    <div class="slider-title"><span>No Text Speed</span> <span id="noTextSpeedVal">4.0</span></div>
+    <input type="range" id="noTextSpeed" min="0.1" max="15" step="0.5" value="4.0">
+  </div>
+
+  <button id="selectBtn">Select Region</button>
+  <button id="stopBtn">Stop Scrolling</button>
+  <script src="popup.js"></script>
+</body>
+</html>

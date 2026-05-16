@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "OCR Scroll Sync",
+  "version": "1.0",
+  "description": "Adjusts scroll speed based on screen text density.",
+  "permissions": ["activeTab", "scripting", "storage", "offscreen"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content_script.js"],
+      "css": ["content_styles.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "vendor/tesseract.min.js",
+        "vendor/worker.min.js",
+        "vendor/tesseract-core.wasm.js",
+        "vendor/tesseract-core.wasm",
+        "vendor/tesseract-core-simd.wasm.js",
+        "vendor/tesseract-core-simd.wasm",
+        "vendor/eng.traineddata.gz"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}

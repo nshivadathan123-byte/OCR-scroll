@@ -1,0 +1,19 @@
+#ocr-scroll-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 999999;
+  background: rgba(0, 0, 0, 0.3);
+  cursor: crosshair;
+}
+
+#ocr-scroll-selection {
+  position: fixed;
+  border: 2px dashed #00ff00;
+  background: rgba(0, 255, 0, 0.1);
+  display: none;
+  pointer-events: none;
+  z-index: 1000000;
+}
